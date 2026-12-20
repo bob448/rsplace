@@ -1,7 +1,7 @@
 # What does this do?
 
-This lists all roblox subplaces within a roblox place or universe.
-This allows you to join and view roblox subplaces, which is not something you can normally do.
+This lists all roblox places within a roblox universe (a universe contains the game's places, along with the main place which is what is shown on the game's page).
+This allows you to join and view places which are hidden to normal users.
 
 # Warning:
 
