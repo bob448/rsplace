@@ -1,11 +1,16 @@
 # What does this do?
 
+This lists all roblox subplaces within a roblox place or universe.
+This allows you to join and view roblox subplaces, which is not something you can normally do.
+
 # Warning:
 
 To use this script, you **_must_** get your roblox cookie. This is open-source of course, so you can
 check for yourself if it's malware or not.
 
 The roblox web api requests that are used in this program require cookie authentication.
+
+# How to get your roblox cookie:
 
 To get your roblox cookie, you must open the roblox home page, (https://www.roblox.com).
 Press `F12` or right click and click `inspect` to open devtools.
@@ -34,4 +39,20 @@ That's it!
 
 ![step 5](./assets/readme/cookie-tutorial/step5.gif)
 
-## **I want to make this very clear, do NOT share this cookie anywhere, this gives people access to your account.**
+**I want to make this very clear, do NOT share this cookie anywhere, this gives people access to your account.**
+
+# Downloading a prebuilt binary
+
+Check the `releases` page in the repository for runnable binaries.
+
+# Building the project
+
+To build the project, you need to install [node and pnpm](https://nodejs.org/en/download).
+
+Run `pnpm build`.
+
+To get a runnable executable, just type `pnpm compile` instead.
+
+# Extra help:
+
+Type `rsplace --help` for all available command line options.

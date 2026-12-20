@@ -1,5 +1,5 @@
 {
-    "name": "roblox-subplaces",
+    "name": "rsplace",
     "version": "1.0.0",
     "main": "./dist/js/index.js",
     "types": "./dist/js/index.d.ts",
@@ -8,21 +8,34 @@
     "devDependencies": {
         "@types/node": "26.6.11",
         "@yao-pkg/pkg": "6.26.3",
+        "commander": "15.1.0",
+        "esbuild": "0.28.2",
+        "ora": "10.0.0",
         "rimraf": "6.1.4",
         "typescript": "7.0.2"
     },
     "scripts": {
-        "build": "pnpm tsc -b",
+        "build": "tsc -b",
         "start": "pnpm build && node .",
         "dev:start": "node --watch .",
-        "clean": "pnpx rimraf -i ./dist/js/ && pnpx rimraf -i ./dist/binary",
-        "compile": "pnpm build && pkg -o ./dist/binary/index ./dist/js/index.js",
-        "dev:build": "pnpm tsc --watch",
-        "test": "pnpm build && node ./dist/js/tests/run.js"
+        "clean": "rimraf -i ./dist",
+        "bundle:base": "esbuild --platform=node --format=esm",
+        "bundle": "pnpm bundle:base --bundle --outfile=./dist/bundled/index.js .",
+        "compile": "pnpm bundle && pkg ./dist/bundled/index.js -o ./dist/binary/index",
+        "dev:build": "tsc --watch",
+        "test": "pnpm build && node ./dist/js/tests/run.js",
+        "prepare": "pnpm build"
     },
     "exports": {
         ".": "./dist/js/index.js",
-        "./say_hello": "./dist/js/say_hello.js"
+        "./api": "./dist/js/api/index.js",
+        "./api/endpoints": "./dist/js/api/endpoints.js",
+        "./api/schema": "./dist/js/api/schema.js",
+        "./api/wrappers": "./dist/js/api/wrappers.js"
     },
-    "bin": "./dist/js/index.js"
+    "bin": "./dist/js/index.js",
+    "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9",
+    "pkg": {
+        "outputPath": "dist/binary"
+    }
 }
