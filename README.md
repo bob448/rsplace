@@ -10,6 +10,8 @@ check for yourself if it's malware or not.
 
 The roblox web api requests that are used in this program require cookie authentication.
 
+**I would strongly recommend using the `RSPLACE_AUTH` variable instead of the command line argument so that your cookie doesn't show up in your command line history, just in case. See authentication help below.**
+
 # How to get your roblox cookie:
 
 To get your roblox cookie, you must open the roblox home page, (https://www.roblox.com).
@@ -56,3 +58,14 @@ To get a runnable executable, just type `pnpm compile` instead.
 # Extra help:
 
 Type `rsplace --help` for all available command line options.
+
+# Authentication help:
+
+Instead of using the [auth] argument in the command line, use the `RSPLACE_AUTH` environment variable for more security.
+
+Make a file named something like `auth.txt` with your cookie inside.
+
+To set the environment variable to the file, do the following for your shell:
+
+Bash: `export RSPLACE_AUTH=$(cat auth.txt)`
+Powershell: `$env:RSPLACE_AUTH = $(cat auth.txt)`

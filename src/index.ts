@@ -15,6 +15,12 @@ if (options.placeIds.length == 0 && options.universeIds.length == 0) {
     console.error("Nothing to scan.");
     process.exit(1);
 }
+if (!options.auth) {
+    console.error(
+        "No authentication provided. Pass --help to the command see how to provide it.",
+    );
+    process.exit(1);
+}
 
 const scanUniverseIds: string[] = [...options.universeIds];
 
@@ -39,8 +45,6 @@ if (options.placeIds.length > 0) {
     }
 }
 
-console.log();
-
 let results = new Map<string, UniversePlaces>();
 
 for (const universeId of scanUniverseIds) {
@@ -59,6 +63,8 @@ for (const universeId of scanUniverseIds) {
 
     console.log(`Scanned universe "${universeId}" successfully.`);
 }
+
+console.log();
 
 for (const [id, places] of results) {
     console.log(`Universe "${id}":\n`);
