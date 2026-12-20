@@ -73,6 +73,7 @@ for (const [id, places] of results) {
         console.log(`\tPlace "${place.id}":`);
 
         console.log(`\t\tName: "${place.name}"`);
+        console.log(`\t\tDescription: "${place.description}"`);
 
         console.log(`\t\tJoin URL: ${getRobloxJoinURI(place.id)}`);
         console.log(`\t\tRoblox page: ${getRobloxPlaceURL(place.id)}`);
