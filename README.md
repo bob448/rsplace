@@ -47,6 +47,9 @@ That's it!
 
 Check the `releases` page in the repository for runnable binaries.
 
+You can also use `pnpm add -g https://github.com/bob448/rsplace.git` to install the latest binary
+with pnpm instead which will also automatically update.
+
 # Building the project
 
 To build the project, you need to install [node and pnpm](https://nodejs.org/en/download).
