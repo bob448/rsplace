@@ -6,6 +6,7 @@ export interface ProgramOptions {
     auth: string | undefined;
     outputOpts: {
         showDesc: boolean;
+        verbose: boolean;
     };
 }
 
@@ -23,6 +24,7 @@ export function parseArgs() {
         .name("rsplace")
         .option("-p, --placeids [ID...]", "The placeids to scan.", [])
         .option("-u, --universeids [ID...]", "The universeids to scan.", [])
+        .option("-v, --verbose", "Enable extra messages", false)
         .option(
             "-d, --show-descs",
             "Shows descriptions of the found places. Disabled by default as it clutters results.",
@@ -49,6 +51,7 @@ export function getProgramOpts(): ProgramOptions {
         auth: getAuth(),
         outputOpts: {
             showDesc: opts.showDescs,
+            verbose: opts.verbose,
         },
     };
 }
