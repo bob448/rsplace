@@ -82,6 +82,9 @@ export async function outputResults(
                 console.log(`\t\tDescription: "${place.description}"`);
 
             console.log(`\t\tJoin URL: ${getRobloxJoinURI(place.id)}`);
+            console.log(
+                `\t\tJoin Script: "game:GetService("TeleportService"):Teleport(${place.id})"`,
+            );
             console.log(`\t\tRoblox page: ${getRobloxPlaceURL(place.id)}`);
         }
 
