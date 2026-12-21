@@ -4,6 +4,9 @@ export interface ProgramOptions {
     placeIds: string[];
     universeIds: string[];
     auth: string | undefined;
+    outputOpts: {
+        showDesc: boolean;
+    };
 }
 
 export function getAuth(): string | undefined {
@@ -17,8 +20,14 @@ export function getAuth(): string | undefined {
 
 export function parseArgs() {
     program
+        .name("rsplace")
         .option("-p, --placeids [ID...]", "The placeids to scan.", [])
         .option("-u, --universeids [ID...]", "The universeids to scan.", [])
+        .option(
+            "-d, --show-descs",
+            "Shows descriptions of the found places. Disabled by default as it clutters results.",
+            false,
+        )
         .argument(
             "[auth]",
             "The roblox cookie to use when making requests. \
@@ -38,5 +47,8 @@ export function getProgramOpts(): ProgramOptions {
         placeIds: opts.placeids,
         universeIds: opts.universeids,
         auth: getAuth(),
+        outputOpts: {
+            showDesc: opts.showDescs,
+        },
     };
 }
