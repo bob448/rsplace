@@ -2,6 +2,15 @@
     "name": "@bob448/rsplace",
     "version": "1.0.3",
     "homepage": "https://github.com/bob448/rsplace",
+    "keywords": [
+        "roblox",
+        "cli",
+        "command",
+        "tool",
+        "utility",
+        "webapi",
+        "api"
+    ],
     "main": "./dist/js/index.js",
     "types": "./dist/js/index.d.ts",
     "license": "MIT",
