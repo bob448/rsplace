@@ -1,6 +1,7 @@
 {
     "name": "rsplace",
     "version": "1.0.2",
+    "homepage": "https://github.com/bob448/rsplace",
     "main": "./dist/js/index.js",
     "types": "./dist/js/index.d.ts",
     "license": "MIT",
