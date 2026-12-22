@@ -6,6 +6,7 @@ export interface ProgramOptions {
     auth: string | undefined;
     outputOpts: {
         showDesc: boolean;
+        showThumbs: boolean;
         verbose: boolean;
     };
 }
@@ -25,6 +26,7 @@ export function parseArgs() {
         .option("-p, --placeids [ID...]", "The placeids to scan.", [])
         .option("-u, --universeids [ID...]", "The universeids to scan.", [])
         .option("-v, --verbose", "Enable extra messages", false)
+        .option("-t, --show-thumbs", "Shows thumbnail URLs.", false)
         .option(
             "-d, --show-descs",
             "Shows descriptions of the found places. Disabled by default as it clutters results.",
@@ -52,6 +54,7 @@ export function getProgramOpts(): ProgramOptions {
         outputOpts: {
             showDesc: opts.showDescs,
             verbose: opts.verbose,
+            showThumbs: opts.showThumbs,
         },
     };
 }

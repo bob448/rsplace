@@ -1,5 +1,14 @@
-import { placeDetailsEndpoint, universePlacesEndpoint } from "./endpoints.js";
-import type { PlaceDetails, UniversePlaces } from "./schema.js";
+import {
+    placeDetailsEndpoint,
+    thumbnailBatchEndpoint,
+    universePlacesEndpoint,
+} from "./endpoints.js";
+import type {
+    PlaceDetails,
+    ThumbnailBatch,
+    ThumbnailBatchRequest,
+    UniversePlaces,
+} from "./schema.js";
 
 export function ensureOk(response: Response): boolean {
     if (!response.ok)
@@ -76,4 +85,32 @@ export function getRobloxJoinURI(placeId: any): string {
 
 export function getRobloxPlaceURL(placeId: any): string {
     return `https://www.roblox.com/games/${placeId}`;
+}
+
+export async function requestThumbnailBatch(
+    request: ThumbnailBatchRequest,
+    placeId?: string,
+): Promise<Response> {
+    let headers: [string, any][] = [];
+
+    if (placeId !== undefined) headers = [["Roblox-Place-Id", placeId]];
+
+    const response = await fetch(thumbnailBatchEndpoint, {
+        headers,
+        body: JSON.stringify(request),
+        method: "POST",
+    });
+
+    return response;
+}
+
+export async function getThumbnailBatch(
+    request: ThumbnailBatchRequest,
+    placeId?: string,
+): Promise<ThumbnailBatch> {
+    const response = await requestThumbnailBatch(request, placeId);
+
+    ensureOk(response);
+
+    return (await response.json()) as ThumbnailBatch;
 }

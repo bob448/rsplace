@@ -79,3 +79,82 @@ export interface UniversePlaces {
         description: string;
     }[];
 }
+
+/**
+ * From [Roblox Cloud Docs](https://create.roblox.com/docs/cloud/reference/domains/thumbnails#thumbnails_post_v1_batch)
+ * 
+ * Original Schema:
+
+```json
+{
+  "data": [
+    {
+      "requestId": "string",
+      "errorCode": 0,
+      "errorMessage": "string",
+      "targetId": 0,
+      "state": "string",
+      "imageUrl": "string",
+      "version": "string"
+    }
+  ]
+}
+```
+ */
+export interface ThumbnailBatchItem {
+    requestId: string | null;
+    errorCode: number;
+    errorMessage: string;
+    targetId: number;
+    state: string;
+    imageUrl: string | null;
+    version: string | null;
+}
+
+export interface ThumbnailBatch {
+    data: ThumbnailBatchItem[];
+}
+
+/**
+ * @see ThumbnailBatchRequest
+ */
+export interface ThumbnailBatchRequestItem {
+    requestId?: string;
+    targetId?: number;
+    token?: string;
+    alias?: string;
+    type?: string;
+    size?: string;
+    format?: string;
+    isCircular?: boolean;
+    accessContext?: string;
+    headShape?: string;
+    includeBackground?: boolean;
+    includeProfileFrame?: boolean;
+}
+
+/**
+ * From [Roblox Cloud Docs](https://create.roblox.com/docs/cloud/reference/domains/thumbnails#thumbnails_post_v1_batch)
+ * 
+ * Original Schema:
+ * 
+```json
+[
+  {
+    "requestId": "string",
+    "targetId": 0,
+    "token": "string",
+    "alias": "string",
+    "type": "Avatar",
+    "size": "string",
+    "format": "string",
+    "isCircular": true,
+    "accessContext": "string",
+    "headShape": "string",
+    "includeBackground": true,
+    "includeProfileFrame": true
+  }
+]
+```
+ */
+export type ThumbnailBatchRequest = ThumbnailBatchRequestItem[];
